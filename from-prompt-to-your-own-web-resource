@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Від промпту до власного вебресурсу</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f1f5f9;
+    --text: #17233c;
+    --surface: #ffffff;
+    --primary: #164a88;
+}
+
+body.dark {
+    --bg: #0f172a;
+    --text: #f1f5f9;
+    --surface: #1e293b;
+    --primary: #2563eb;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    transition: 0.3s;
+}
+
+header {
+    background: linear-gradient(135deg, #142c50, #2563eb);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.2;
+    margin: 15px auto;
+}
+
+header p {
+    color: #dbeafe;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 25px 16px;
+}
+
+article {
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid #00000015;
+    box-shadow: 0 5px 15px #00000010;
+    transition: transform 0.2s;
+}
+
+article:hover {
+    transform: translateY(-3px);
+}
+
+article h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+article p {
+    margin: 10px 0;
+}
+
+.step1 {
+    background: #e0f2fe;
+    color: #17233c;
+}
+
+.step2 {
+    background: #dcfce7;
+    color: #17233c;
+}
+
+.step3 {
+    background: #fef3c7;
+    color: #17233c;
+}
+
+.step4 {
+    background: #f3e8ff;
+    color: #17233c;
+}
+
+.step5 {
+    background: #ffe4e6;
+    color: #17233c;
+}
+
+.arrow {
+    text-align: center;
+    font-size: 30px;
+    padding: 8px;
+}
+
+a {
+    display: inline-block;
+    background: white;
+    color: #164a88;
+    padding: 10px 16px;
+    border-radius: 10px;
+    margin: 5px 3px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #164a8830;
+    transition: 0.2s;
+}
+
+a:hover {
+    background: #164a88;
+    color: white;
+}
+
+details {
+    margin-top: 15px;
+    background: #ffffff70;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+section {
+    background: var(--surface);
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #00000010;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px 0;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+header button {
+    background: #ffffff25;
+    border: 1px solid #ffffff70;
+}
+
+textarea,
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+    font: inherit;
+    background: var(--surface);
+    color: var(--text);
+}
+
+textarea {
+    min-height: 250px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+}
+
+input[type="checkbox"] {
+    accent-color: #2563eb;
+    width: 19px;
+    height: 19px;
+    margin-right: 8px;
+}
+
+progress {
+    width: 100%;
+    height: 22px;
+    accent-color: #16a34a;
+}
+
+#count {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#status {
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+footer {
+    background: #142c50;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    article, section {
+        padding: 18px;
+    }
+
+    article a {
+        display: block;
+        text-align: center;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <small>ЦИФРОВА МАЙСТЕРНЯ ПЕДАГОГА</small>
+
+    <h1>🚀 Від промпту до власного вебресурсу</h1>
+
+    <p>
+        Ідея → Штучний інтелект → Код →
+        Публікація → Урок
+    </p>
+
+    <button id="themeButton" type="button">
+        🌙 Змінити тему
+    </button>
+
+</header>
+
+<main>
+
+<h2>🗺️ Маршрут створення інтерактивного вебресурсу</h2>
+
+<p>
+    П'ять кроків від творчої ідеї до готового
+    цифрового освітнього продукту.
+</p>
+
+<!-- ЕТАП 1 -->
+
+<article class="step1">
+
+    <h2>📝 1. Генератор промптів</h2>
+
+    <p>Створення інструкцій для штучного інтелекту.</p>
+
+    <a href="https://aistudio.google.com/"
+       target="_blank" rel="noopener noreferrer">
+        Google AI Studio ↗
+    </a>
+
+    <a href="https://promptperfect.jina.ai/"
+       target="_blank" rel="noopener noreferrer">
+        PromptPerfect ↗
+    </a>
+
+    <a href="#generator">
+        Власний генератор промптів ↓
+    </a>
+
+    <details>
+        <summary>📋 Алгоритм дій</summary>
+
+        <ol>
+            <li>Визначте тему уроку.</li>
+            <li>Зазначте клас та вік учнів.</li>
+            <li>Сформулюйте навчальну мету.</li>
+            <li>Оберіть тип вебресурсу.</li>
+            <li>Опишіть дизайн та функціональність.</li>
+        </ol>
+    </details>
+
+</article>
+
+<div class="arrow">↓</div>
+
+<!-- ЕТАП 2 -->
+
+<article class="step2">
+
+    <h2>🤖 2. Генерування програмного коду</h2>
+
+    <p>Створення HTML, CSS та JavaScript за допомогою ШІ.</p>
+
+    <a href="https://chatgpt.com/"
+       target="_blank" rel="noopener noreferrer">
+        ChatGPT ↗
+    </a>
+
+    <a href="https://gemini.google.com/"
+       target="_blank" rel="noopener noreferrer">
+        Gemini ↗
+    </a>
+
+    <a href="https://claude.ai/"
+       target="_blank" rel="noopener noreferrer">
+        Claude ↗
+    </a>
+
+    <a href="https://copilot.microsoft.com/"
+       target="_blank" rel="noopener noreferrer">
+        Microsoft Copilot ↗
+    </a>
+
+    <details>
+        <summary>📋 Алгоритм дій</summary>
+
+        <ol>
+            <li>Відкрийте вибраний сервіс ШІ.</li>
+            <li>Вставте підготовлений промпт.</li>
+            <li>Згенеруйте програмний код.</li>
+            <li>Попросіть об'єднати код у файл index.html.</li>
+            <li>Скопіюйте отриманий код.</li>
+        </ol>
+    </details>
+
+</article>
+
+<div class="arrow">↓</div>
+
+<!-- ЕТАП 3 -->
+
+<article class="step3">
+
+    <h2>💻 3. Запуск і тестування коду</h2>
+
+    <p>Перевірка, редагування та вдосконалення вебресурсу.</p>
+
+    <a href="https://codepen.io/pen/"
+       target="_blank" rel="noopener noreferrer">
+        CodePen ↗
+    </a>
+
+    <a href="https://jsfiddle.net/"
+       target="_blank" rel="noopener noreferrer">
+        JSFiddle ↗
+    </a>
+
+    <a href="https://www.w3schools.com/html/tryit.asp?filename=tryhtml_default"
+       target="_blank" rel="noopener noreferrer">
+        W3Schools Tryit ↗
+    </a>
+
+    <a href="https://vscode.dev/"
+       target="_blank" rel="noopener noreferrer">
+        Visual Studio Code Online ↗
+    </a>
+
+    <details>
+        <summary>📋 Алгоритм дій</summary>
+
+        <ol>
+            <li>Відкрийте CodePen.</li>
+            <li>Вставте вміст body у панель HTML.</li>
+            <li>Вставте вміст style у панель CSS.</li>
+            <li>Вставте вміст script у панель JS.</li>
+            <li>Перевірте роботу всіх кнопок.</li>
+            <li>Перевірте правильність завдань та відповідей.</li>
+            <li>Перевірте відображення на смартфоні.</li>
+        </ol>
+
+        <p>
+            <strong>Важливо:</strong> у CodePen код розподіляють
+            між трьома панелями без зовнішніх тегів
+            body, style та script.
+        </p>
+
+    </details>
+
+</article>
+
+<div class="arrow">↓</div>
+
+<!-- ЕТАП 4 -->
+
+<article class="step4">
+
+    <h2>🌐 4. GitHub Pages</h2>
+
+    <p>Публікація готового вебресурсу в інтернеті.</p>
+
+    <a href="https://github.com/"
+       target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+    </a>
+
+    <a href="https://github.com/new"
+       target="_blank" rel="noopener noreferrer">
+        Створити репозиторій ↗
+    </a>
+
+    <a href="https://pages.github.com/"
+       target="_blank" rel="noopener noreferrer">
+        GitHub Pages ↗
+    </a>
+
+    <a href="https://docs.github.com/en/pages"
+       target="_blank" rel="noopener noreferrer">
+        Документація ↗
+    </a>
+
+    <details>
+        <summary>📋 Алгоритм публікації</summary>
+
+        <ol>
+            <li>Увійдіть у свій обліковий запис GitHub.</li>
+            <li>Створіть новий репозиторій.</li>
+            <li>Виберіть Public.</li>
+            <li>Натисніть Create repository.</li>
+            <li>Завантажте файл index.html.</li>
+            <li>Відкрийте Settings → Pages.</li>
+            <li>Виберіть Deploy from a branch.</li>
+            <li>Оберіть main та / (root).</li>
+            <li>Натисніть Save.</li>
+            <li>Дочекайтеся публікації сайту.</li>
+            <li>Скопіюйте покликання на вебресурс.</li>
+        </ol>
+
+        <p>
+            <strong>Приклад адреси:</strong><br>
+            https://username.github.io/project-name/
+        </p>
+
+    </details>
+
+</article>
+
+<div class="arrow">↓</div>
+
+<!-- ЕТАП 5 -->
+
+<article class="step5">
+
+    <h2>🎓 5. Використання на уроках</h2>
+
+    <p>Поширення цифрових навчальних матеріалів.</p>
+
+    <a href="https://vseosvita.ua/"
+       target="_blank" rel="noopener noreferrer">
+        Всеосвіта ↗
+    </a>
+
+    <a href="https://classroom.google.com/"
+       target="_blank" rel="noopener noreferrer">
+        Google Classroom ↗
+    </a>
+
+    <a href="https://sites.google.com/"
+       target="_blank" rel="noopener noreferrer">
+        Google Sites ↗
+    </a>
+
+    <a href="https://t.me/"
+       target="_blank" rel="noopener noreferrer">
+        Telegram ↗
+    </a>
+
+    <details>
+        <summary>📋 Алгоритм дій</summary>
+
+        <ol>
+            <li>Перевірте опублікований вебресурс.</li>
+            <li>Скопіюйте його адресу.</li>
+            <li>Додайте покликання до електронного журналу.</li>
+            <li>Розмістіть ресурс на освітньому сайті.</li>
+            <li>Надайте учням інструкцію з виконання завдань.</li>
+            <li>Організуйте зворотний зв'язок.</li>
+        </ol>
+    </details>
+
+</article>
+
+<!-- ГЕНЕРАТОР ПРОМПТІВ -->
+
+<section id="generator">
+
+    <h2>✨ Інтерактивний генератор промптів</h2>
+
+    <p>
+        Заповніть поля та отримайте готову інструкцію
+        для створення навчального вебресурсу.
+    </p>
+
+    <label for="subject">Навчальний предмет</label>
+
+    <input type="text" id="subject"
+           value="Інформатика">
+
+    <label for="topic">Тема уроку</label>
+
+    <input type="text" id="topic"
+           placeholder="Наприклад: Алгоритми та програмування">
+
+    <label for="grade">Клас</label>
+
+    <select id="grade">
+        <option>2 клас</option>
+        <option>3 клас</option>
+        <option>4 клас</option>
+        <option>5 клас</option>
+        <option>6 клас</option>
+        <option selected>7 клас</option>
+        <option>8 клас</option>
+        <option>9 клас</option>
+        <option>10 клас</option>
+        <option>11 клас</option>
+        <option>Для педагогів</option>
+    </select>
+
+    <label for="resource">Тип вебресурсу</label>
+
+    <select id="resource">
+        <option>Інтерактивний тренажер</option>
+        <option>Навчальний вебсайт</option>
+        <option>Інтерактивний тест</option>
+        <option>Освітній квест</option>
+        <option>Віртуальна лабораторія</option>
+        <option>Навчальна гра</option>
+        <option>Інтерактивна інфографіка</option>
+        <option>STEM-проєкт</option>
+        <option>Методичний путівник</option>
+    </select>
+
+    <label for="design">Стиль оформлення</label>
+
+    <select id="design">
+        <option>Сучасний освітній</option>
+        <option>Національно-патріотичний</option>
+        <option>Геймерський</option>
+        <option>Космічний</option>
+        <option>STEM-дизайн</option>
+        <option>Мінімалістичний</option>
+        <option>Футуристичний</option>
+    </select>
+
+    <button id="generateButton" type="button">
+        ✨ Згенерувати промпт
+    </button>
+
+    <label for="prompt">Готовий промпт</label>
+
+    <textarea id="prompt"
+              placeholder="Тут з'явиться згенерований промпт..."></textarea>
+
+    <button id="copyButton" type="button">
+        📋 Копіювати промпт
+    </button>
+
+    <span id="status" role="status"></span>
+
+</section>
+
+<!-- ЧЕКЛІСТ -->
+
+<section>
+
+    <h2>🏆 Чекліст цифрового майстра</h2>
+
+    <p>Позначайте виконані етапи створення вебресурсу.</p>
+
+    <progress id="progress" max="5" value="0"></progress>
+
+    <p id="count" aria-live="polite">
+        Виконано 0 із 5 — 0%
+    </p>
+
+    <div id="checks">
+
+        <label>
+            <input type="checkbox">
+            Промпт підготовлено
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Програмний код згенеровано
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Вебресурс протестовано
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Сайт опубліковано на GitHub Pages
+        </label>
+
+        <label>
+            <input type="checkbox">
+            Покликання надано учням
+        </label>
+
+    </div>
+
+    <p id="result" aria-live="polite"></p>
+
+    <button id="resetButton" type="button">
+        🔄 Очистити чекліст
+    </button>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h3>💡 Цифрова майстерня педагога</h3>
+
+    <p>
+        Від творчої ідеї до цифрового освітнього продукту!
+    </p>
+
+    <p>Освіта • Інновації • Технології • Творчість</p>
+
+</footer>
+
+<script>
+
+// ГЕНЕРАТОР ПРОМПТІВ
+
+function generatePrompt() {
+
+    const subject = document.getElementById("subject").value;
+    const topic = document.getElementById("topic").value.trim();
+    const grade = document.getElementById("grade").value;
+    const resource = document.getElementById("resource").value;
+    const design = document.getElementById("design").value;
+
+    if (!topic) {
+        alert("Будь ласка, введіть тему уроку.");
+        document.getElementById("topic").focus();
+        return;
+    }
+
+    const prompt = `Ти — досвідчений педагог, методист та веброзробник.
+
+Створи інтерактивний навчальний вебресурс українською мовою.
+
+Предмет: ${subject}.
+Тема: ${topic}.
+Цільова аудиторія: ${grade}.
+Тип ресурсу: ${resource}.
+Стиль оформлення: ${design}.
+
+СТРУКТУРА ВЕБРЕСУРСУ:
+
+1. Титульна сторінка.
+2. Навчальна мета.
+3. Теоретичний матеріал.
+4. Інтерактивні приклади.
+5. Практичні завдання.
+6. Тестові завдання з перевіркою відповідей.
+7. Підрахунок балів.
+8. Шкала прогресу.
+9. Рефлексія.
+10. Підсумковий результат.
+
+ФУНКЦІОНАЛЬНІ ВИМОГИ:
+
+- Кнопка початку роботи.
+- Перехід між завданнями.
+- Автоматична перевірка відповідей.
+- Пояснення правильних відповідей.
+- Підрахунок балів.
+- Можливість повторного проходження.
+- Адаптивний дизайн для смартфонів.
+- Зрозуміла навігація.
+- Активні покликання на навчальні ресурси.
+
+ТЕХНІЧНІ ВИМОГИ:
+
+Використовуй HTML5, CSS3 та JavaScript.
+Об'єднай увесь код в одному файлі index.html.
+Не використовуй зовнішні бібліотеки та серверні компоненти.
+Усі кнопки повинні мати робочі обробники подій.
+Перевір синтаксис JavaScript.
+Забезпеч сумісність із GitHub Pages.
+
+Надай повний готовий програмний код без скорочень.`;
+
+    document.getElementById("prompt").value = prompt;
+
+    document.getElementById("status").textContent =
+        "✅ Промпт створено!";
+
+}
+
+// КОПІЮВАННЯ ПРОМПТУ
+
+async function copyPrompt() {
+
+    const field = document.getElementById("prompt");
+    const status = document.getElementById("status");
+
+    if (!field.value.trim()) {
+        status.textContent = "Спочатку згенеруйте промпт.";
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(field.value);
+
+        status.textContent = "✅ Скопійовано!";
+
+    } catch (error) {
+
+        field.focus();
+        field.select();
+
+        try {
+
+            const copied = document.execCommand("copy");
+
+            status.textContent = copied
+                ? "✅ Скопійовано!"
+                : "Натисніть Ctrl+C";
+
+        } catch (error) {
+
+            status.textContent = "Натисніть Ctrl+C";
+
+        }
+
+    }
+
+}
+
+// ЧЕКЛІСТ І ШКАЛА ПРОГРЕСУ
+
+const checks = document.querySelectorAll(
+    '#checks input[type="checkbox"]'
+);
+
+function updateProgress() {
+
+    let completed = 0;
+
+    checks.forEach(function(check) {
+
+        if (check.checked) {
+            completed++;
+        }
+
+    });
+
+    const percent = Math.round(
+        completed / checks.length * 100
+    );
+
+    document.getElementById("progress").value = completed;
+
+    document.getElementById("count").textContent =
+        `Виконано ${completed} із ${checks.length} — ${percent}%`;
+
+    const result = document.getElementById("result");
+
+    if (completed === checks.length) {
+
+        result.textContent =
+            "🎉 Вітаємо! Ваш цифровий освітній ресурс готовий!";
+
+        result.style.color = "#16a34a";
+
+    } else {
+
+        result.textContent = "";
+
+    }
+
+}
+
+checks.forEach(function(check) {
+
+    check.addEventListener("change", updateProgress);
+
+});
+
+// ОЧИЩЕННЯ ЧЕКЛІСТА
+
+function resetChecklist() {
+
+    checks.forEach(function(check) {
+
+        check.checked = false;
+
+    });
+
+    updateProgress();
+
+}
+
+// СВІТЛА І ТЕМНА ТЕМИ
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    document.getElementById("themeButton").textContent =
+        isDark ? "☀️ Світла тема" : "🌙 Темна тема";
+
+}
+
+// ПІДКЛЮЧЕННЯ КНОПОК
+
+document.getElementById("generateButton")
+    .addEventListener("click", generatePrompt);
+
+document.getElementById("copyButton")
+    .addEventListener("click", copyPrompt);
+
+document.getElementById("resetButton")
+    .addEventListener("click", resetChecklist);
+
+document.getElementById("themeButton")
+    .addEventListener("click", toggleTheme);
+
+updateProgress();
+
+</script>
+
+</body>
+</html>
